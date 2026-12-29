@@ -27,11 +27,11 @@ p{margin:0;max-width:66ch}a{color:var(--lk)}img{max-width:100%;display:block}
 header{background:var(--azul);color:#fff;position:sticky;top:0;z-index:5;border-bottom:4px solid var(--ouro)}
 header .w{display:flex;align-items:center;gap:18px;min-height:68px}
 header .m{white-space:nowrap;flex:none;position:relative;display:flex;align-items:center;color:#fff;text-decoration:none;font:italic 700 27px/.95 "Barlow Condensed",sans-serif;margin-right:auto;padding-left:136px;min-height:60px}
-header .m img{position:absolute;left:0;top:6px;width:124px;filter:drop-shadow(0 5px 7px #0007)}nav{display:flex;gap:2px}
-nav a{white-space:nowrap;flex:none;color:#fff;text-decoration:none;font:600 19px "Barlow Condensed","Arial Narrow",sans-serif;padding:11px 9px;border-radius:4px}nav a:hover{background:#ffffff22}nav a[aria-current]{background:var(--lar);color:#1d0f02}
+header .m img{position:absolute;left:0;top:6px;width:124px;filter:drop-shadow(0 5px 7px #0007)}nav{display:flex;gap:2px;align-items:center}
+nav a{white-space:nowrap;flex:none;color:#fff;text-decoration:none;font:600 19px/1.08 "Barlow Condensed","Arial Narrow",sans-serif;padding:8px 11px;min-height:44px;display:flex;align-items:center;text-align:center;border-radius:4px}nav a:hover{background:#ffffff22}nav a[aria-current]{background:var(--lar);color:#1d0f02}
 #mb{display:none;background:none;border:2px solid #fff;color:#fff;border-radius:6px;min-height:44px;padding:0 14px;font:600 16px Barlow,sans-serif}
-@media(max-width:1340px){#mb{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--azul);flex-direction:column;padding:34px 16px 16px;z-index:-1}nav.on{display:flex}}
-@media(max-width:600px){header .m{font-size:22px;padding-left:100px}header .m img{width:90px}}
+@media(max-width:1240px){#mb{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--azul);flex-direction:column;padding:34px 16px 16px;z-index:-1;align-items:stretch}nav.on{display:flex}nav br{display:none}nav a{white-space:normal;text-align:left}}
+@media(max-width:600px){header .m{font-size:22px;padding-left:100px}header .m img{width:90px}#mb{flex:none}}
 .ban{position:relative;color:#fff;background:var(--fundo) center/cover;display:flex;align-items:flex-end;min-height:clamp(330px,46vw,500px);isolation:isolate}
 .ban::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0a235133 0,#0a235100 30%,#0a2351e8 100%)}
 .ban .w{width:100%;padding-top:120px;padding-bottom:clamp(46px,7vw,84px)}.ban p{margin-top:14px;font-size:19px;text-shadow:0 1px 8px #0a2351}.ban h1{max-width:15ch;text-shadow:0 2px 18px #0a235199}
@@ -44,7 +44,7 @@ nav a{white-space:nowrap;flex:none;color:#fff;text-decoration:none;font:600 19px
 <div class="tb"><div class="w"><span>Siga o clube</span><a href="https://www.facebook.com/clubevelalagos">Facebook</a><a href="https://www.instagram.com/clubevelalagos">Instagram</a></div></div>
 <header><div class="w"><a class="m" href="#inicio"><img src="img/emblema.png" alt="Emblema do clube">Clube de Vela<br>de Lagos</a>
 <button id="mb" aria-expanded="false" aria-controls="nv">Menu</button>
-<nav id="nv"><a href="#inicio">Início</a><a href="#provas">Provas</a><a href="#portos">Portos dos Descobrimentos</a><a href="#vela">Escola de Vela</a><a href="#escola">Navegadores (EFNR)</a><a href="#grua">Grua e parque</a><a href="#clube">O clube</a><a href="#contactos">Contactos</a></nav></div></header>
+<nav id="nv"><a href="#inicio"><span>Início</span></a><a href="#provas"><span>Provas</span></a><a href="#portos"><span>Regata dos Portos <br>dos Descobrimentos</span></a><a href="#vela"><span>Escola <br>de Vela</span></a><a href="#escola"><span>Escola de Formação de <br>Navegadores de Recreio</span></a><a href="#grua"><span>Grua <br>e parque</span></a><a href="#clube"><span>O clube</span></a><a href="#contactos"><span>Contactos</span></a></nav></div></header>
 <main>
 <section data-v="inicio">
 <style>
