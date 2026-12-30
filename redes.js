@@ -13,7 +13,7 @@ const liga=u=>u&&u.startsWith('http')?u:SITE,id=s=>{let h=7;for(const c of s)h=(
 const frase=s=>/[.!?]$/.test(s)?s:s+'.';
 // cada item: {id, g: grupo, n: nome na lista, q: data de saída, fim, k: etiqueta, t: título, s: linha, x: texto, u: ligação, h: etiquetas, f: fotografia}
 function itens(){const r=[],a=hoje.getFullYear();
- const pr=[...PROVAS,...P.filter(p=>p.k=='p'&&p.da).map(p=>({i:p.da,f:p.da,t:p.t,s:p.x}))];
+ const pr=[...PROVAS,...P.filter(p=>p.k=='p'&&p.da).map(p=>({i:p.da,f:p.df||p.da,t:p.t,s:p.x}))];
  pr.forEach((p,j)=>{const i=D(p.i),f=D(p.f),z=p.i+id(p.t),q=ext(p.i,p.f),s=p.s?frase(p.s):'';if(f>=hoje){
   r.push({id:'s'+z,g:'Provas',n:'7 dias antes: '+p.t,q:mais(i,-7),fim:mais(i,-2),k:'Próxima prova',t:p.t,s:q,x:`${p.t}: ${q}.${s?'\n'+s:''}`,u:'Informações: '+liga(p.u),h:portos(p.t),f:j%2?'p16-1':'falesia'},
    {id:'v'+z,g:'Provas',n:'Véspera: '+p.t,q:mais(i,-1),fim:mais(i,-1),k:'É amanhã',t:p.t,s:q,x:`É já amanhã: ${p.t}.${s?'\n'+s:''}\n\nBons ventos a todos os participantes!`,u:'Informações: '+liga(p.u),h:portos(p.t),f:j%2?'p16-5':'azul'})}
