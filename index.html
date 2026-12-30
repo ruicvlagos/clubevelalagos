@@ -31,7 +31,7 @@ header .m{white-space:nowrap;flex:none;position:relative;display:flex;align-item
 header .m img{position:absolute;left:0;top:6px;width:124px;filter:drop-shadow(0 5px 7px #0007)}nav{display:flex;gap:2px;align-items:center}
 nav a{white-space:nowrap;flex:none;color:#fff;text-decoration:none;font:600 19px/1.08 "Barlow Condensed","Arial Narrow",sans-serif;padding:8px 11px;min-height:44px;display:flex;align-items:center;text-align:center;border-radius:4px}nav a:hover{background:#ffffff22}nav a[aria-current]{background:var(--lar);color:#1d0f02}
 #mb{display:none;background:none;border:2px solid #fff;color:#fff;border-radius:6px;min-height:44px;padding:0 14px;font:600 16px Barlow,sans-serif}
-@media(max-width:1240px){#mb{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--azul);flex-direction:column;padding:34px 16px 16px;z-index:-1;align-items:stretch}nav.on{display:flex}nav br{display:none}nav a{white-space:normal;text-align:left}}
+@media(min-width:1240.02px){nav a[href="#inicio"]{display:none}}@media(max-width:1240px){#mb{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--azul);flex-direction:column;padding:34px 16px 16px;z-index:-1;align-items:stretch}nav.on{display:flex}nav br{display:none}nav a{white-space:normal;text-align:left}}
 @media(max-width:600px){header .m{font-size:22px;padding-left:100px}header .m img{width:90px}#mb{flex:none}}
 .ban{position:relative;color:#fff;background:var(--fundo) center/cover;display:flex;align-items:flex-end;min-height:clamp(330px,46vw,500px);isolation:isolate}
 .ban::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0a235133 0,#0a235100 30%,#0a2351e8 100%)}
