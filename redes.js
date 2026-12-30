@@ -99,7 +99,7 @@ $('kf').onsubmit=e=>{e.preventDefault();const k={c:+$('kc').value,q:$('kq').valu
  if(k.i&&k.i<k.q){$('km').textContent='A publicação tem de sair antes de o curso começar.';return}
  if(S.c.some(x=>cid(x)==cid(k))){$('km').textContent='Esse curso já está agendado para esse dia.';return}
  S.c.push(k);grava();lista();$('kf').reset();$('km').textContent=`Curso de ${CURSOS[k.c][0]} acrescentado à lista, para ${dm(D(k.q))}.`};
-function prepara(i,quieto){$('rs').value=i;$('rs').dispatchEvent(new Event('input',{bubbles:true}));abre(i);if(!quieto)$('rcomp').scrollIntoView()}
+function prepara(i,quieto){$('rs').value=i;$('rs').dispatchEvent(new Event('input',{bubbles:true}));abre(i);if(!quieto){if($('redes').hidden){location.hash='publicar-redes';setTimeout(()=>$('rcomp').scrollIntoView(),80)}else $('rcomp').scrollIntoView()}}
 $('rs').onchange=()=>abre($('rs').value);$('rp').onchange=fotografia;$('ren2').oninput=desenha;$('rcr').oninput=desenha;$('rau').onchange=estado;
 $('rfo').onchange=()=>{const f=$('rfo').files[0];if(propria)URL.revokeObjectURL(propria);propria=f?URL.createObjectURL(f):null;$('rau').checked=false;diz('');desenha()};
 CAMPOS.forEach(c=>$(c).oninput=()=>{S.t[AT.id]=CAMPOS.map(c=>$(c).value);grava();desenha()});
