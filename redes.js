@@ -71,7 +71,8 @@ function pinta(cv,im,em){const c=cv.getContext('2d'),W=cv.width,A=cv.height,mg=6
  c.fillStyle='#fff';c.font='600 32px '+B;c.fillText('Clube de Vela de Lagos',mg,A-28);c.textAlign='right';c.fillText('@clubevelalagos',W-mg,A-28);
  const cr=$('rcr').value.trim();if(cr){c.font='500 25px '+B;c.shadowColor='#000';c.shadowBlur=8;c.fillText('Foto: '+cr,W-30,50)}
  c.textAlign='left';if(em){c.shadowColor='#0008';c.shadowBlur=16;c.shadowOffsetY=6;c.drawImage(em,44,36,230,230*em.height/em.width)}c.shadowBlur=0;c.shadowOffsetY=0;c.shadowColor='transparent'}
-async function desenha(){const n=++pedido,v=$('rp').value,u=v=='data'?AT.img:v=='minha'?propria:`img/${v}.jpg`;let im=null,em=null;
+addEventListener('cvl-pub',()=>desenha());
+async function desenha(){if(document.querySelector('[data-v=publicar]').hidden)return;const n=++pedido,v=$('rp').value,u=v=='data'?AT.img:v=='minha'?propria:`img/${v}.jpg`;let im=null,em=null;
  try{await Promise.all(['italic 800 90px "Barlow Condensed"','700 40px "Barlow Condensed"','600 40px Barlow','500 25px Barlow'].map(f=>document.fonts.load(f,'Regatação')))}catch{}
  try{em=await carrega('img/emblema.png')}catch{}
  if(u)try{im=await carrega(u)}catch{if(n==pedido)diz('Não consegui abrir a fotografia. Tente outra, em JPG ou PNG.')}
