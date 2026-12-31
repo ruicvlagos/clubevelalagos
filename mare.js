@@ -17,7 +17,7 @@ if(cx&&self.PREV_MARE)try{
   $('mra').innerHTML=`<dt>Anterior: ${nome(an).toLowerCase()}</dt><dd>${dia(an.time,a)}${hora(an.time)}<small>${m(an.level)}</small></dd>`;
   $('mrx').innerHTML=`<dt>Próxima: ${nome(pr).toLowerCase()}</dt><dd>${dia(pr.time,a)}${hora(pr.time)}<small>${m(pr.level)}, ${falta(pr.time-a)}</small></dd>`;
   const tx=`Maré ${sobe?'a subir':'a descer'}, ${m(altura(a))}. Próxima ${nome(pr).toLowerCase()} às ${hora(pr.time)}`;
-  $('mrl2').innerHTML=`<svg class="tr" viewBox="0 0 24 24" aria-hidden="true"><path d="${sobe?'M12 15V3M7.5 7.5 12 3l4.5 4.5':'M12 3v12M7.5 10.5 12 15l4.5-4.5'}M2 20.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg><strong aria-hidden="true">${m(altura(a))}</strong><span class="so">${tx}</span>`;$('mrl2').title=tx;
+  $('mrl2').innerHTML=`<svg class="tr" viewBox="0 0 24 24" aria-hidden="true"><path class="agf" d="M2 15.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2V22H2Z"/><path class="agl" d="M2 15.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="${sobe?'M12 10V2M8.5 5.5 12 2l3.5 3.5':'M12 2v8M8.5 6.8 12 10.3l3.5-3.5'}"/></svg><strong aria-hidden="true">${m(altura(a))}</strong><span class="so">${tx}</span>`;$('mrl2').title=tx;
   // curva: das 7 horas anteriores às 17 seguintes
   const s=$('mrc'),W=Math.max(260,s.clientWidth),A=176,i=a-7*H,f=a+17*H,L=P.getTimelinePrediction({start:new Date(i),end:new Date(f),timeFidelity:600}),n=L.map(p=>p.level),lo=Math.min(...n),hi=Math.max(...n);
   const x=t=>(t-i)/(f-i)*W,y=l=>A-44-(l-lo)/(hi-lo||1)*(A-100),c=L.map((p,j)=>(j?'L':'M')+x(+p.time).toFixed(1)+' '+y(p.level).toFixed(1)).join(''),ya=y(altura(a));
