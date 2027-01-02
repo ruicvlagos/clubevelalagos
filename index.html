@@ -356,7 +356,7 @@ const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'
 const ING=self.INGLES,tr=s=>ING.on?ING.t(s):s,onde0=()=>location.hash.replace(/^#en-/,'#');
 const M='janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ');
 const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},hoje=new Date();hoje.setHours(0,0,0,0);
-const dias=(a,b)=>{const x=D(a),y=D(b||a);return x.getTime()==y.getTime()?x.getDate()+' '+M[x.getMonth()].slice(0,3):x.getDate()+' a '+y.getDate()+' '+M[y.getMonth()].slice(0,3)};
+const dias=(a,b)=>{const x=D(a),y=D(b||a);return x.getTime()==y.getTime()?x.getDate()+' '+M[x.getMonth()].slice(0,3):x.getDate()+(x.getMonth()==y.getMonth()?'':' '+M[x.getMonth()].slice(0,3))+' a '+y.getDate()+' '+M[y.getMonth()].slice(0,3)};
 // ---- conteúdo fixo ----
 // calendário do clube 2026/2027. m: modalidades (c cruzeiro, l vela ligeira, w windsurf). Documentos: d:{an:'…',ins:'…',insc:'…'}
 const PROVAS=[
@@ -372,7 +372,24 @@ const PROVAS=[
 {i:'2027-08-15',f:'2027-08-15',t:'3 Horas de Lagos',s:'Open de Lagos. Vela ligeira',m:'l'},
 {i:'2027-09-25',f:'2027-09-26',t:'Travessia da Baía de Lagos',s:'23.ª edição, com o Troféu da Baía. Vela ligeira e vela de cruzeiro',m:'cl'}];
 // provas de antes deste calendário. As do calendário (PROVAS) passam sozinhas para «Provas realizadas» no dia a seguir ao último dia de prova (função mostra)
-const PASSADAS=[{i:'2026-07-10',f:'2026-07-12',t:'Regata dos Portos dos Descobrimentos',s:'35.ª edição, Lagos a Palos de la Frontera',m:'c',u:'#portos'}];
+const PASSADAS=[{i:'2026-07-10',f:'2026-07-12',t:'Regata dos Portos dos Descobrimentos',s:'35.ª edição, Lagos a Palos de la Frontera',m:'c',u:'#portos'},
+{i:"2026-05-01",f:"2026-05-03",t:"Monsaraz Windsurf Festival",s:"Windsurf, no Alqueva",m:"w",u:"https://afwportugal.github.io/"},
+{i:"2025-07-11",f:"2025-07-13",t:"Regata dos Portos dos Descobrimentos",s:"34.ª edição, Palos de la Frontera a Lagos",m:"c",u:"#portos"},
+{i:"2025-03-29",f:"2025-03-29",t:"Troféu da Baía: Regata da Primavera",s:"Vela de cruzeiro",m:"c"},
+{i:"2024-07-12",f:"2024-07-14",t:"Regata dos Portos dos Descobrimentos",s:"33.ª edição, Lagos a Palos de la Frontera",m:"c",u:"#portos"},
+{i:"2023-10-28",f:"2023-10-28",t:"Troféu da Baía: Dia da Cidade de Lagos",s:"Vela de cruzeiro",m:"c"},
+{i:"2023-07-07",f:"2023-07-09",t:"Regata dos Portos dos Descobrimentos",s:"32.ª edição, Palos de la Frontera a Lagos",m:"c",u:"#portos"},
+{i:"2023-04-29",f:"2023-05-01",t:"Campeonato Nacional de Windsurf",s:"Etapa de Lagos. Formula Foil e iQFoil",m:"w"},
+{i:"2026-08-15",f:"2026-08-15",t:"3 Horas de Lagos",s:"Open de Lagos. Vela ligeira",m:"l"},
+{i:"2026-06-03",f:"2026-06-07",t:"Campeonato da Europa de Formula Windsurfing Fin",s:"Windsurf, em Lagos",m:"w",u:"https://afwportugal.github.io/"},
+{i:"2026-05-30",f:"2026-05-30",t:"Troféu da Baía: Regata de Maio",s:"Vela de cruzeiro",m:"c"},
+{i:"2025-11-08",f:"2025-11-09",t:"Campeonato do Algarve de Vela Ligeira",s:"1.ª prova de 2025/2026, em Lagos",m:"l",u:"https://campeonatoalgarve.github.io/velaligeira/"},
+{i:"2025-09-05",f:"2025-09-07",t:"Taça de Portugal de Escolas de Vela",s:"Em Moura, no Alqueva",m:"l"},
+{i:"2025-08-15",f:"2025-08-15",t:"Regata dos Veteranos",s:"Vela ligeira",m:"l"},
+{i:"2024-04-25",f:"2024-04-28",t:"Campeonato Nacional e Ibérico de Formula Fin",s:"Windsurf, em Lagos",m:"w"},
+{i:"2024-03-16",f:"2024-03-17",t:"Prova de Apuramento Nacional de Vela Adaptada",s:"Classe Hansa, em Lagos",m:"l"},
+{i:"2023-11-11",f:"2023-11-12",t:"Campeonato do Algarve de Vela Ligeira",s:"1.ª prova de 2023/2024, em Lagos",m:"l",u:"https://campeonatoalgarve.github.io/velaligeira/"},
+{i:"2023-09-30",f:"2023-10-01",t:"Travessia da Baía de Lagos",s:"20.ª edição, com o Troféu da Baía. Vela ligeira e vela de cruzeiro",m:"cl"}];
 const GA=p=>GALERIAS.find(g=>g.i==p.i&&g.t==(p.o||p.t)),galP=y=>GALERIAS.find(g=>g.t=='Regata dos Portos dos Descobrimentos'&&g.i.startsWith(y));let rt=0;
 const CLUBE=['Volta ao Algarve em ILCA|De Lagos a Vila Real de Santo António|jun ou jul','Regata dos Veteranos|Vela ligeira|A anunciar'];
 const NOT=[{t:'Sula Too vence a Regata Cidade de Portimão',x:'O barco de Paul Kent, do nosso clube, ganhou a prova dos 102 anos da cidade, com sete barcos e 30 velejadores. O Corsário do Arade, da Vela Solidária, ficou em segundo e o Svea em terceiro.',d:'Dezembro de 2026',g:'img/p/sulatoo2.webp',c:'Foto: Rui Raimundo, julho de 2026',a:'O Sula Too com o spi amarelo, na largada da regata Lagos-Palos de 2026'},{t:'Choque vence a 35.ª Regata dos Portos dos Descobrimentos',x:'O barco do Ginásio Clube Naval de Faro ganhou em tempo corrigido, com menos de cinco minutos de vantagem sobre o Corsário do Arade. Participaram 24 barcos.',d:'Julho de 2026',g:'img/p/cartaz2026.webp',l:'#portos-2026',gal:'descobrimentos-2026'},{t:'Magano ganha por quatro minutos numa noite de pouco vento',x:'O Clementina, do nosso clube, foi o primeiro a chegar a Lagos, mas o Magano levou a melhor no tempo corrigido.',d:'Julho de 2025',g:'img/p/cartaz2025.webp',l:'#portos-2025'},{t:'O arquivo da regata já está em linha',x:'Dez edições com classificações completas e imagem. Procure o seu barco e veja em que anos participou.',d:'Dezembro de 2026',so:1,g:'img/p/cartaz2019.webp',l:'#portos'}];
@@ -818,11 +835,11 @@ function galeria(id){const g=GALERIAS.find(x=>x.id==id);GX=g||null;if($('gd').op
  $('gav').textContent=g?'← Galeria de fotografias':'← Provas';$('gav').setAttribute('href',(ING.on?'#en-':'#')+(g?'galeria':'provas'));
  $('gah').textContent=g?g.t+' '+g.i.slice(0,4):'Galeria de fotografias';$('gap').textContent=g?g.x:'As fotografias das provas do clube. Escolha uma prova.';
  if(g){const y=g.i.slice(0,4),r=g.t=='Regata dos Portos dos Descobrimentos'&&H[y]?'#portos-'+y:'';
-  $('gac').innerHTML=`<p class="mut" style="margin-bottom:18px"><span>${nf(g.fs.length)}</span> · <span>${E('Foto: '+g.a)}</span></p><div class="gf">${g.fs.map((f,n)=>`<button type="button" data-n="${n}" style="--r:${(f[1]/f[2]).toFixed(3)}"><img src="${fu(g,'p',f)}" width="${f[1]}" height="${f[2]}" alt="${E(f[3])}" ${n>7?'loading="lazy"':''}></button>`).join('')}</div><div class="fila" style="margin-top:28px">${r?`<a class="bt" href="${r}">Classificações e cartaz</a>`:''}<a class="bt b2" href="#galeria">Todas as galerias</a></div>`;return}
+  $('gac').innerHTML=`<p class="mut" style="margin-bottom:18px"><span>${nf(g.fs.length)}</span> · <span>${E('Foto: '+g.a)}</span></p><div class="gf">${g.fs.map((f,n)=>`<button type="button" data-n="${n}" style="--r:${(f[1]/f[2]).toFixed(3)}"><img src="${fu(g,'p',f)}" width="${f[1]}" height="${f[2]}" alt="${E(f[3]||g.d)}" ${n>7?'loading="lazy"':''}></button>`).join('')}</div><div class="fila" style="margin-top:28px">${r?`<a class="bt" href="${r}">Classificações e cartaz</a>`:''}<a class="bt b2" href="#galeria">Todas as galerias</a></div>`;return}
  const as=[...new Set(GALERIAS.map(g=>g.i.slice(0,4)))].sort().reverse(),ms=[['c','Vela de cruzeiro'],['l','Vela ligeira'],['w','Windsurf']].filter(([k])=>GALERIAS.some(g=>g.m.includes(k))),L=GALERIAS.filter(g=>(!gm||g.m.includes(gm))&&(!ga||g.i.startsWith(ga))).sort((a,b)=>D(b.i)-D(a.i)),
- bo=(l,k,v)=>l.length>1?`<div class="fl" role="group" aria-label="${k=='m'?'Escolher a modalidade':'Escolher o ano'}">${[['','Todas'],...l].map(([x,n])=>`<button type="button" data-${k}="${x}" aria-pressed="${v==x}">${n}</button>`).join('')}</div>`:'';
+ bo=(l,k,v)=>l.length>1?`<div class="fl" role="group" aria-label="${k=='m'?'Escolher a modalidade':'Escolher o ano'}">${[['',k=='a'?'Todos os anos':'Todas'],...l].map(([x,n])=>`<button type="button" data-${k}="${x}" aria-pressed="${v==x}">${n}</button>`).join('')}</div>`:'';
  $('gac').innerHTML=bo(ms,'m',gm)+bo(as.map(a=>[a,a]),'a',ga)+`<div class="gc">${L.map(g=>`<a href="#galeria-${g.id}"><span class="fg"><img src="${fu(g,'p',g.fs[g.capa||0])}" alt="" loading="lazy"><em class="cr">${E('Foto: '+g.a)}</em></span><h3>${E(g.t)}</h3><span class="mut"><span>${dias(g.i,g.f)} ${g.i.slice(0,4)}</span> · <span>${nf(g.fs.length)}</span></span></a>`).join('')||'<p>Ainda não há fotografias com essa escolha.</p>'}</div>`}
-{const d=$('gd'),ve=n=>{const L=GX.fs,f=L[gk=(n+L.length)%L.length],im=$('gdi');im.style.background=`url("${fu(GX,'p',f)}") center/contain no-repeat`;im.removeAttribute('src');im.src=fu(GX,'g',f);im.alt=tr(f[3]);$('gdc').textContent='Foto: '+GX.a;$('gdn').textContent=`${gk+1} de ${L.length}`;
+{const d=$('gd'),ve=n=>{const L=GX.fs,f=L[gk=(n+L.length)%L.length],im=$('gdi');im.style.background=`url("${fu(GX,'p',f)}") center/contain no-repeat`;im.removeAttribute('src');im.src=fu(GX,'g',f);im.alt=tr(f[3]||GX.d);$('gdc').textContent='Foto: '+GX.a;$('gdn').textContent=`${gk+1} de ${L.length}`;
   for(const k of[1,-1])new Image().src=fu(GX,'g',L[(gk+k+L.length)%L.length])};
  // abrir junta um passo ao histórico: no telemóvel, o botão de voltar fecha a fotografia e fica na galeria
  let passo=0;const fecha=()=>{if(passo&&history.state&&history.state.foto)history.back();passo=0;d.open&&d.close()};
