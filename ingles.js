@@ -703,6 +703,12 @@ const DIC={
 "Peso, em kg":"Weight, in kg",
 "Li e aceito o regulamento de utilização":"I have read and accept the rules of use",
 "Enviar pedido":"Send request",
+"Os preços estão mais abaixo. Para marcar, fale com a secretaria.":"The prices are further down. To book, talk to the office.",
+"Pode ter sido apagada.":"It may have been deleted.",
+"A procurar a notícia…":"Looking for the news item…",
+"Notícia":"News item",
+"Notícias e avisos:":"News and notices:",
+"vêm de um servidor do clube na Google, que também recebe o endereço IP.":"they come from a club server at Google, which also receives the IP address.",
 "As instalações":"The premises",
 "Os apoios":"Support",
 "Provas organizadas":"Events organised",
@@ -846,7 +852,7 @@ const RX=[
 [/^Mostrar: (.+)$/,(_,a)=>'Show: '+t(a)],
 [/^Foto: (.+)$/,(_,a)=>'Photo: '+a.replace(/, largada de (\d+)/,', $1 start').replace(new RegExp(', '+MM+' de (\\d+)'),(_,m,y)=>', '+mes(m)+' '+y)],
 [/^Cartaz d[ea] (?:edição de )?(\d+)$/,(_,y)=>`Poster from ${y}`],
-[new RegExp('^(De )?(\\d+)(?: a (\\d+))? (?:de )?'+MM+'(?: (?:de )?(\\d{4}))?(.*)$','i'),(_,de,a,b,m,y,r)=>{let x='';if(r){const q=r.match(/^, faltam (\d+) dias$/);x=q?q[1]=='1'?', tomorrow':`, in ${q[1]} days`:r==', a decorrer'?', under way':null}return x==null||de?null:`${a}${b?'–'+b:''} ${mes(m)}${y?' '+y:''}${x}`}],
+[new RegExp('^(De )?(\\d+)(?: a (\\d+))? (?:de )?'+MM+'(?: (?:de )?(\\d{4}))?(.*)$','i'),(_,de,a,b,m,y,r)=>{let x='';if(r){const q=r.match(/^, faltam (\d+) dias$/);x=q?q[1]=='1'?', tomorrow':`, in ${q[1]} days`:r==', a decorrer'?', under way':r==' · só neste aparelho'?' · only on this device':null}return x==null||de?null:`${a}${b?'–'+b:''} ${mes(m)}${y?' '+y:''}${x}`}],
 [new RegExp('^'+MM+'(?: de)? (\\d{4})$','i'),(_,m,y)=>mes(m)+' '+y],
 [new RegExp('^'+MM+'$'),(_,m)=>mes(m)],
 [/^Próxima edição: (.+)$/,(_,a)=>'Next edition: '+t(a)],
@@ -875,6 +881,7 @@ const RX=[
 [/^Amanhã: (.+)$/,(_,a)=>'Tomorrow: '+t(a[0].toUpperCase()+a.slice(1)).toLowerCase()],
 [/^O curso de (.+) é a partir dos 18 anos\.$/,(_,a)=>`The ${t(a)} course is for ages 18 and over.`],
 [/^(Regata dos Portos dos Descobrimentos \d+)$/,(_,a)=>a],
+[/^(Campeonato de Portugal|Campeonato Nacional|Campeonato do Algarve|Campeonato do Mundo|Campeonato da Europa|Campeonato Ibérico|Taça de Portugal)(?: (?:de|da classe) (.+?))?( \d{4}(?:\/\d+)?)?$/,(_,a,c,y)=>{const e=a[0]=='T'?'Portuguese Cup':EV[a],g={Infantis:'Under-13',Juvenis:'Under-16',Juniores:'Junior',Master:'Masters',Cruzeiros:'Cruiser','Vela de Cruzeiro':'Cruiser','Vela Ligeira':'Dinghy','Match Racing':'Match Racing','Escolas de Vela':'Sailing Schools'}[c];return(!c?e:g?e.replace(/(Championship|Cup)$/,g+' $1'):/ (e|de|da|do|em) /.test(c)?null:c+' '+e)+(y||'')}],
 [/^.+$/,s=>titulo(s)],
 [/^(.+?, absoluto e júnior|.+?, misto absoluto|[^,]+), (.+)$/,(_,a,b)=>{const x=T.get(a)||titulo(a);return x?x+', '+(classe(b)||parte(b)||b):null}],
 [/^.+, .+$/,s=>classe(s)],
@@ -896,5 +903,5 @@ const atr=(e,a,f)=>{const v=e.getAttribute(a);if(v==null)return;let g=ats.get(e)
 const el=e=>{if(e.tagName=='A'&&!e.closest('.lg,[data-v=publicar],.so-pt'))atr(e,'href',liga);if(!I.on||!salta(e))for(const a of ATR)atr(e,a,t)};
 const anda=r=>{if(r.nodeType==3)return no(r);if(r.nodeType!=1)return;el(r);const w=document.createTreeWalker(r,5);for(let n;n=w.nextNode();)n.nodeType==3?no(n):el(n)};
 const ob=new MutationObserver(l=>{for(const m of l)m.type=='childList'?m.addedNodes.forEach(n=>n.isConnected&&anda(n)):m.type=='characterData'?no(m.target):el(m.target)});
-const I=self.INGLES={on:false,t,falta,muda(en){if(en==this.on)return;this.on=en;ob.disconnect();anda(document.body);if(en)ob.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['href',...ATR]})}}
+const I=self.INGLES={on:false,t,ord,falta,muda(en){if(en==this.on)return;this.on=en;ob.disconnect();anda(document.body);if(en)ob.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['href',...ATR]})}}
 }
