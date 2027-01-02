@@ -4,8 +4,9 @@ const REDES=({$,E,M,D,hoje,iso,P,PROVAS,NOT,CURSOS,H,DATAS,ROM,num,podio})=>{
 const TAG='#ClubeDeVelaDeLagos #Lagos #Algarve #Vela',SITE='www.cvlagos.com',CONT='282 762 256 ou clubevelalagos@gmail.com',HORIZ=120;
 // fotografias que podem ir para as redes: [ficheiro, nome, crédito, enquadramento 0 a 100]
 // Ficam de fora as da GC32 (falta autorização) e a dos Moth (falta saber o autor).
-const FT=[['laranja','Balão laranja','Rui Raimundo',56],['falesia','Balão azul junto às falésias','Rui Raimundo',42],['azul','Balão azul ao largo','Rui Raimundo',72],['p16-1','A frota na baía, 2016','Rui Raimundo',55],['p16-5','Duelo na largada, 2016','Rui Raimundo',62],['p16-2','A frota antes da travessia, 2016','Rui Raimundo',30],['p16-4','A frota ao largo das falésias, 2016','Rui Raimundo',68]];
+const FT=[['largada','Largada de Lagos, 2026','Rui Raimundo',50],['falesia','Balão azul junto às falésias','Rui Raimundo',42],['azul','Balão azul ao largo','Rui Raimundo',72],['p16-1','A frota na baía, 2016','Rui Raimundo',55],['p16-5','Duelo na largada, 2016','Rui Raimundo',62],['p16-2','A frota antes da travessia, 2016','Rui Raimundo',30],['p16-4','A frota ao largo das falésias, 2016','Rui Raimundo',68]];
 let S={e:{},t:{},c:[]};try{S=Object.assign(S,JSON.parse(localStorage.getItem('cvl-redes')||'{}'))}catch{}
+for(const k in S.t)if(S.t[k]&&S.t[k].f=='laranja')S.t[k].f='largada';
 const grava=()=>{try{localStorage.setItem('cvl-redes',JSON.stringify(S))}catch{}};
 const mais=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),dm=d=>d.getDate()+' de '+M[d.getMonth()],faltam=d=>Math.round((d-hoje)/864e5);
 const ext=(a,b)=>{const x=D(a),y=D(b);return +x==+y?dm(x):x.getMonth()!=y.getMonth()?dm(x)+' a '+dm(y):x.getDate()+(y-x<1.5*864e5?' e ':' a ')+dm(y)};
@@ -17,10 +18,10 @@ function itens(){const r=[],a=hoje.getFullYear();
  pr.forEach((p,j)=>{const i=D(p.i),f=D(p.f),z=p.i+id(p.t),q=ext(p.i,p.f),s=p.s?frase(p.s):'';if(f>=hoje){
   r.push({id:'s'+z,g:'Provas',n:'7 dias antes: '+p.t,q:mais(i,-7),fim:mais(i,-2),k:'Próxima prova',t:p.t,s:q,x:`${p.t}: ${q}.${s?'\n'+s:''}`,u:'Informações: '+liga(p.u),h:portos(p.t),f:j%2?'p16-1':'falesia'},
    {id:'v'+z,g:'Provas',n:'Véspera: '+p.t,q:mais(i,-1),fim:mais(i,-1),k:'É amanhã',t:p.t,s:q,x:`É já amanhã: ${p.t}.${s?'\n'+s:''}\n\nBons ventos a todos os participantes!`,u:'Informações: '+liga(p.u),h:portos(p.t),f:j%2?'p16-5':'azul'})}
-  if(faltam(f)>-22)r.push({id:'r'+z,g:'Resultados',n:'Resultados: '+p.t,q:mais(f,1),fim:mais(f,21),k:'Resultados',t:p.t,s:'Vitória de [vencedor]',x:`${p.t}, ${q}.\n\nVitória de [vencedor]. Participaram [número] barcos.\n\nParabéns a todos e obrigado a quem ajudou a organizar.`,u:'Classificações: '+liga(p.u),h:portos(p.t),f:'laranja'})});
- P.filter(p=>p.k=='n').forEach(p=>{const q=p.dq?D(p.dq):hoje;r.push({id:'n'+id(p.t+p.q),g:'Notícias',n:'Notícia: '+p.t,q,fim:mais(q,14),k:'Notícia',t:p.t,s:'',x:p.t+(p.x?'\n\n'+(p.r||p.x):''),u:SITE,h:portos(p.t),f:p.g?'data':'laranja',img:p.g})});
- NOT.filter(p=>!p.so).forEach(p=>r.push({id:'n'+id(p.t+p.d),g:'Notícias',n:p.t,k:'Notícia',t:p.t,s:p.d,x:p.t+'\n\n'+p.x,u:SITE,h:portos(p.t),f:'laranja'}));
- Object.keys(H).sort((x,y)=>y-x).forEach(y=>{const h=H[y];r.push({id:'h'+y,g:'Resultados',n:'Portos dos Descobrimentos '+y,k:'Resultados '+y,t:'Regata dos Portos dos Descobrimentos',s:Object.entries(podio(+y)).filter(l=>l[1].length).map(([k,l])=>k+': '+l[0]).join(' · '),x:`${ROM(num(+y))} Regata dos Portos dos Descobrimentos, ${h.data} de ${y}.\n${h.txt}\n\n${Object.entries(podio(+y)).filter(l=>l[1].length).map(([k,l])=>k+'\n'+l.map((b,i)=>`${i+1}.º ${b}`).join('\n')).join('\n\n')}`,u:SITE,h:' #PortosDosDescobrimentos',f:y==2016?'p16-5':'laranja'})});
+  if(faltam(f)>-22)r.push({id:'r'+z,g:'Resultados',n:'Resultados: '+p.t,q:mais(f,1),fim:mais(f,21),k:'Resultados',t:p.t,s:'Vitória de [vencedor]',x:`${p.t}, ${q}.\n\nVitória de [vencedor]. Participaram [número] barcos.\n\nParabéns a todos e obrigado a quem ajudou a organizar.`,u:'Classificações: '+liga(p.u),h:portos(p.t),f:'largada'})});
+ P.filter(p=>p.k=='n').forEach(p=>{const q=p.dq?D(p.dq):hoje;r.push({id:'n'+id(p.t+p.q),g:'Notícias',n:'Notícia: '+p.t,q,fim:mais(q,14),k:'Notícia',t:p.t,s:'',x:p.t+(p.x?'\n\n'+(p.r||p.x):''),u:SITE,h:portos(p.t),f:p.g?'data':'largada',img:p.g})});
+ NOT.filter(p=>!p.so).forEach(p=>r.push({id:'n'+id(p.t+p.d),g:'Notícias',n:p.t,k:'Notícia',t:p.t,s:p.d,x:p.t+'\n\n'+p.x,u:SITE,h:portos(p.t),f:'largada'}));
+ Object.keys(H).sort((x,y)=>y-x).forEach(y=>{const h=H[y];r.push({id:'h'+y,g:'Resultados',n:'Portos dos Descobrimentos '+y,k:'Resultados '+y,t:'Regata dos Portos dos Descobrimentos',s:Object.entries(podio(+y)).filter(l=>l[1].length).map(([k,l])=>k+': '+l[0]).join(' · '),x:`${ROM(num(+y))} Regata dos Portos dos Descobrimentos, ${h.data} de ${y}.\n${h.txt}\n\n${Object.entries(podio(+y)).filter(l=>l[1].length).map(([k,l])=>k+'\n'+l.map((b,i)=>`${i+1}.º ${b}`).join('\n')).join('\n\n')}`,u:SITE,h:' #PortosDosDescobrimentos',f:y==2016?'p16-5':'largada'})});
  const cs=(c,q,ini)=>{const s=c[2].split(/(?<=\.) /).filter(x=>!x.includes('€')).join(' ');return{id:'c'+id(c[0])+(q?iso(q)+(ini||''):''),man:!!q,g:'Cursos',n:'Curso de '+c[0],q,fim:q&&mais(q,14),k:'Navegadores de Recreio',t:'Curso de '+c[0],s:ini?'Começa a '+dm(D(ini)):s,x:`Quer obter a carta de ${c[0].replace(' direto','')}? Aprenda na Escola de Formação de Navegadores de Recreio do clube, no Cais da Solaria.\n${s}\n\n${ini?'Começa a '+dm(D(ini))+'. Inscrições abertas.':'O curso abre quando houver o número mínimo de inscritos.'}`,u:'Informações: '+CONT,h:' #CartaDeNavegador',f:['azul','falesia','p16-2','p16-4','p16-2'][CURSOS.indexOf(c)]}};
  // cursos: só os que o clube agendar à mão
  S.c.forEach(k=>CURSOS[k.c]&&r.push(cs(CURSOS[k.c],D(k.q),k.i)));
@@ -45,7 +46,7 @@ function lista(){IT=itens();
  $('rs').value=porId(at)?at:'';if(at&&!porId(at))abre('')}
 // ---- composição ----
 const CAMPOS=['rk','rt2','ru','rfb','rig'];
-function abre(i,limpo){const x=porId(i)||{id:'',k:'',t:'',s:'',x:'',u:SITE,h:'',f:'laranja'};AT=x;if(limpo)delete S.t[x.id];
+function abre(i,limpo){const x=porId(i)||{id:'',k:'',t:'',s:'',x:'',u:SITE,h:'',f:'largada'};AT=x;if(limpo)delete S.t[x.id];
  const base=[x.k,x.t,x.s,(x.x?x.x+'\n\n':'')+x.u,(x.x?x.x+'\n\n':'')+(x.u.includes('http')?'Informações na página do clube: '+SITE:x.u)+'\n\n'+TAG+x.h],g=S.t[x.id]||base;
  CAMPOS.forEach((c,j)=>$(c).value=g[j]);
  $('rp').innerHTML=(x.img?'<option value="data">A fotografia da notícia</option>':'')+FT.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('')+'<option value="minha">Outra, deste aparelho</option>';
