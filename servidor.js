@@ -7,7 +7,7 @@ const rede=async(u,o,t=30000)=>{const a=new AbortController(),x=setTimeout(()=>a
 self.SRV={on,ses:ss.get,MSG,
  // devolve sempre um objeto: {ok:1,…} ou {erro,msg}
  async pede(acao,d={}){let j;try{j=await rede(URLS,{method:'POST',body:JSON.stringify({acao,chave:(ss.get()||{}).chave,...d})},60000)}catch{return{erro:'rede',msg:'Não consegui ligar ao servidor. Veja a internet e tente outra vez.'}}
-  if(j.ok&&acao=='entrar')ss.set({chave:j.chave,ate:j.ate});if(j.erro=='sessao'||acao=='sair')ss.set(null);return j.ok?j:{...j,msg:MSG[j.erro]||'O servidor não aceitou o pedido. Tente outra vez.'}},
+  if(j.ok&&acao=='entrar')ss.set({chave:j.chave,ate:j.ate});if(j.erro=='sessao'||acao=='sair')ss.set(null);if(j.ok&&j.textos)j.textos=j.textos.map(x=>x.replace(/(^|[.!?]\s+)The Clube de Vela/g,'$1Clube de Vela').replace(/\bthe Clube de Vela/g,'Clube de Vela').replace(/\b(organi|recogni|reali|finali|summari)z(e|ed|er|ers|es|ing|ation)\b/gi,'$1s$2'));return j.ok?j:{...j,msg:MSG[j.erro]||'O servidor não aceitou o pedido. Tente outra vez.'}},
  copia(){try{return JSON.parse(localStorage.getItem('cvl-srv'))}catch{return null}},
  async ler(){const j=await rede(URLS,{cache:'no-store'});if(!j.ok)throw 0;try{localStorage.setItem('cvl-srv',JSON.stringify(j))}catch{}return j},
  F:{},async foto(id){if(this.F[id])return this.F[id];const k=location.origin+'/cvl-foto/'+id;let c;try{c=await caches.open('cvl-fotos');const r=await c.match(k);if(r)return this.F[id]=await r.text()}catch{}
