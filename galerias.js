@@ -103,7 +103,7 @@ const GALERIAS=[
 ["10", 2000, 1500],
 ["12", 2000, 1500],
 ["14", 2000, 1500]]},
-{id:"veteranos-2025",i:"2025-08-15",f:"2025-08-15",t:"Regata dos Veteranos",m:"l",a:'Rui Raimundo',x:"A regata e a entrega de prémios, a 15 de agosto de 2025.",d:"Regata dos Veteranos em Lagos",
+{id:"3horas-2025",i:"2025-08-15",f:"2025-08-15",t:"3 Horas de Lagos",m:"l",a:'Rui Raimundo',x:"A prova e a entrega de prémios, a 15 de agosto de 2025.",d:"Vela ligeira na baía de Lagos",
  fs:[["01", 2000, 1500],
 ["03", 2000, 1500],
 ["04", 1350, 1800],
